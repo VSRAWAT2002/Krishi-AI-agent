@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi-AI: Smart Farming Assistant</title>
+    <!-- Tailwind CSS for modern, clean UI styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- 1. NAVIGATION BAR -->
+    <header class="bg-emerald-700 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <span class="text-2xl">🌱</span>
+                <h1 class="text-2xl font-bold tracking-tight">Krishi-AI Platform</h1>
+            </div>
+            <nav class="space-x-6 hidden md:flex">
+                <a href="#" class="hover:text-emerald-200 transition">Home</a>
+                <a href="#" class="hover:text-emerald-200 transition">Soil Analytics</a>
+                <a href="#" class="hover:text-emerald-200 transition">About Project</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. MAIN DASHBOARD CONTENT -->
+    <main class="max-w-7xl mx-auto px-4 py-12 flex-grow w-full">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <h2 class="text-4xl font-extrabold text-gray-900 mb-4">
+                Data-Driven Agricultural Intelligence
+            </h2>
+            <p class="text-lg text-gray-600">
+                Welcome to your expert agricultural companion. Use the floating chat assistant in the bottom right corner to input your soil metrics (NPK, pH, Climate) and receive instant, verified crop recommendations.
+            </p>
+        </div>
+
+        <!-- FEATURE CARDS SHOWCASING AGENT CAPABILITIES -->
+        <div class="grid md:grid-cols-3 gap-8 mb-16">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                <div class="text-emerald-600 text-3xl mb-3">📊</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">2,201 Soil Profiles</h3>
+                <p class="text-gray-600 text-sm">Grounded directly in verified agricultural sensor datasets to ensure zero AI hallucinations.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                <div class="text-emerald-600 text-3xl mb-3">🧪</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">pH Management</h3>
+                <p class="text-gray-600 text-sm">Automatically Classifies soil alkalinity or acidity and provides tailored neutralization workflows.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                <div class="text-emerald-600 text-3xl mb-3">🌾</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Smart Optimization</h3>
+                <p class="text-gray-600 text-sm">Identifies nitrogen, phosphorus, and potassium deficiencies and suggests fertilizer interventions.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- 3. FOOTER SECTION -->
+    <footer class="bg-gray-800 text-gray-400 py-6 border-t border-gray-700 text-center text-sm">
+        <p>&copy; 2026 Krishi-AI Project Portal. Powered by IBM watsonx Orchestrate ReAct Framework.</p>
+    </footer>
+
+    <!-- 4. WATSONX CHAT TARGET ELEMENT -->
+    <!-- The embed script looks for an element with this exact ID to hook the widget into -->
+    <div id="root"></div>
+
+    <!-- 5. YOUR OFFICIAL WATSONX ORCHESTRATE INJECTION SCRIPT -->
+   <script>
+  window.wxOConfiguration = {
+    orchestrationID: "b0c21b8452454fb6ab0f777f8d61b4ed_75ef953e-e71d-46a7-835c-250837651396",
+    hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
+    rootElementID: "root",
+    deploymentPlatform: "ibmcloud",
+    crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/b0c21b8452454fb6ab0f777f8d61b4ed:75ef953e-e71d-46a7-835c-250837651396::",
+    chatOptions: {
+        agentId: "ad6b9776-fdc4-4a5d-81f4-5a942767c754", 
+        agentEnvironmentId: "26b219a0-6c80-4977-bcef-558093f2b951",
+    }
+  };
+  setTimeout(function () {
+    const script = document.createElement('script');
+    script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+    script.addEventListener('load', function () {
+        wxoLoader.init();
+    });
+    document.head.appendChild(script);
+  }, 0);                     
+</script>
+
+</body>
+</html>
